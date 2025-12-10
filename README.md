@@ -72,14 +72,14 @@ git clone https://github.com/Jumah-Dev/studentapp.git .
 #### Edit dbconnection.php file
 - `nano dbconnection.php`
 #### Update the connections using DB Links you created 
-- server_url=
-- password
-- username:
-- dbname
+- server_url= (REPLACE WITH CONNECTION ENDPOINT URL)
+- password (REPLACE WITH PASSWORD YOU CREATED)
+- username: (REPLACE WITH USERNAME YOU CREATED)
+- dbname : REPLACEWITHDATABASENAME
 
 ## Access MySQL commandline to perform initial SQL Queries
-``
--- Connect from MySQL command-line client (unencrypted); You will be prompted for password:
+- Connect from MySQL command-line client (unencrypted); You will be prompted for password:
+
 `mysql -h REPLACE_WITH_CONNECTION_ENDPOINT -P 3306 -u _REPLACE_WITH_USERNAME_ -p`
 > For the `-h` parameter, replace the DNS name (endpoint) for the DB instance
 > For the `-P` parameter, substitute the port for the DB instance. (3306)
@@ -90,14 +90,14 @@ git clone https://github.com/Jumah-Dev/studentapp.git .
 - Run the following command: `show databases;`
 - To use the database you created, run: `use DATABASE_NAME;`
 
-### Create Table:
--- CREATE TABLE IN YOUR DATABASE
+### Create Table (copy entire query):
+```
 CREATE TABLE `enrollment` ( `id` INT NOT NULL AUTO_INCREMENT , `fullname` VARCHAR(45) NOT NULL , `gender` VARCHAR(45) NOT NULL , `email` VARCHAR(45) NOT NULL , `course` VARCHAR(45) NOT NULL, `phonenumber` VARCHAR(45) NOT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+```
 
-### Add data
--- DESCRIBE TABLE
-DESCRIBE table
--- INSERT DATA
+### Add data  (copy entire query)
+
+```
 INSERT INTO `enrollment` 
 (`id`, `fullname`,  `course`,   `email`, `gender`,`phonenumber`) VALUES
 (NULL, 'Amanda Nunes','AWS Solutions Architect ',        'anunes@ufc.com',   'Male',     '012345 678910'),
@@ -118,6 +118,7 @@ INSERT INTO `enrollment`
 (NULL, 'Ronda Rousey',       'AWS Cloud Practitioner ',      'rrousey@ufc.com','Female',       '012345 678910'),
 (NULL, 'Holly Holm',       'AWS Solutions Architect',        'hholm@ufc.com', 'Male',        '012345 678910'),
 (NULL, 'Joanna Jedrzejczyk',  'AWS Cloud Developer ', 'jjedrzejczyk@ufc.com','Male',  '012345 678910');
-
+```
 -- SELECT all records
-SELECT * FROM table
+
+`SELECT * FROM table`
