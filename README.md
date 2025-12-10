@@ -79,7 +79,11 @@ git clone https://github.com/Jumah-Dev/studentapp.git .
 ## Access MySQL commandline to perform initial SQL Queries
 - Connect from MySQL command-line client (unencrypted); You will be prompted for password:
 
-`mysql -h REPLACE_WITH_CONNECTION_ENDPOINT -P 3306 -u _REPLACE_WITH_USERNAME_ -p`
+```
+mysql -h REPLACE_WITH_CONNECTION_ENDPOINT -P 3306 -u _REPLACE_WITH_USERNAME_ -p
+
+```
+
 > For the `-h` parameter, replace the DNS name (endpoint) for the DB instance
 > For the `-P` parameter, substitute the port for the DB instance. (3306)
 > For the `-u` parameter, replace it with master user
