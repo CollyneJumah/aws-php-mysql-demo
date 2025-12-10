@@ -31,9 +31,10 @@ As per the development of the project, Bootstrap Version 5.2  was used. Should t
 - You can access Architectural diagram directly [here](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=ArchitectingOnAWS.drawio&page-id=usa7Wg-RU7XwfYQYvwfy&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1H-4lwLz1-z8925bTEr5z2XuY71UdtO78%26export%3Ddownload)
 ### Step #1: Create an Instance in one of the Public subnet.
 Create Instance with the following configurations:
-- Instance Name: [yourname-server]
-- CIDR: 12.0.0.0/16
+- Instance Name: `yourname-server`
+- CIDR: `12.0.0.0/16`
 - User data script (COPY AS A WHOLE):
+
 ```
 #!/bin/bash
 # Update and upgrade packages
@@ -42,7 +43,6 @@ sudo dnf update -y
 sudo dnf install git -y
 # Install Apache web server
 sudo dnf install -y httpd wget php-fpm php-mysqli php-json php php-devel mariadb105
-
 # Start the Apache service
 sudo systemctl start httpd
 # Enable Apache to start automatically on boot
@@ -51,9 +51,8 @@ sudo systemctl enable httpd
 cd /var/www/html/
 # clone git repository and add the files 
 git clone https://github.com/Jumah-Dev/studentapp.git .
-```
 
-> The script install all necessary installations of PHP and MySQL engine.
+```
 
 ### Security Group
 - Create two security Group
